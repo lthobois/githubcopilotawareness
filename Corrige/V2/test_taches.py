@@ -1,4 +1,5 @@
 import unittest
+from copy import deepcopy
 from taches import valide, ordre
 
 class Tests(unittest.TestCase):
@@ -18,6 +19,12 @@ class Tests(unittest.TestCase):
 
     def test_priorite(self):
         self.assertEqual(ordre([('A',1,[]),('B',3,['A']),('C',2,[])]), ['C','A','B'])
+
+    def test_entree_intacte(self):
+        lot = [('B', 3, ['A']), ('A', 1, []), ('C', 2, [])]
+        avant = deepcopy(lot)
+        ordre(lot)
+        self.assertEqual(lot, avant)
 
     def test_blocage(self):
         with self.assertRaises(ValueError):

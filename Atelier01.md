@@ -11,17 +11,17 @@ Votre première contribution concerne la validation des priorités. Vous explore
 - **Revue** : analyse des changements pour repérer erreurs, risques et améliorations possibles.
 - **Paramètres utiles** : activation de Copilot, complétion automatique, modèle, instructions du projet, permissions de l’Agent et gestion des données.
 
-**Livrable attendu.** Une exploration vérifiée, des propositions examinées, des prédictions contrôlées par exécution et une copie de travail intacte.
+**Livrable attendu.** Une exploration vérifiée, des propositions examinées, des prédictions contrôlées par exécution et un inventaire des essais conservés.
 
 **Environnement.** Python 3.12 sans paquet externe, Git 2, PowerShell 7 et Visual Studio Code avec Copilot connecté au compte de laboratoire. Utilisez uniquement des données simulées et des dossiers locaux autorisés. Les références en gras identifient chaque tâche en cas de blocage. Vous effectuez les contrôles vous-même.
 
-**Parcours.** Les thématiques 1 à 6 forment le parcours principal. Les approfondissements se réalisent selon le temps disponible.
+**Parcours.** Suivez les cinq thématiques. Après 3.1, passez directement à 4.1 pour le parcours principal. Les actions 3.2, 3.3, 4.3 et 5.4 sont facultatives. Vous préparerez le plan à l’atelier 2, piloterez l’agent à l’atelier 3 et conduirez la revue à l’atelier 5.
 
 Les réponses de Copilot varient d’un essai à l’autre. Les résultats attendus décrits ici portent sur les fichiers et le terminal, qui servent de référence.
 
 ## 1. Récupérer le dépôt et préparer une copie
 
-### 1.1. Cloner githubcopilotawareness et contrôler les outils
+### 1.1. Vérifier les outils et récupérer les ateliers
 
 - **A1-1.1.1** Ouvrez PowerShell et vérifiez que les trois outils répondent.
 
@@ -31,19 +31,18 @@ python --version
 code --version
 ```
 
-- **A1-1.1.2** Placez-vous dans un dossier personnel au chemin court, hors d’un autre dépôt Git, puis clonez le dépôt des ateliers.
+- **A1-1.1.2** Extrayez l’archive Ateliers dans un dossier personnel vide et court, hors de tout dépôt Git. Ouvrez PowerShell dans le dossier contenant preparer.py. Si vous utilisez GitHub, suivez le [guide de clonage](README.md#récupérer-les-ateliers) et vérifiez la version.
 
 ```powershell
-git clone https://github.com/lthobois/githubcopilotawareness.git
-Set-Location githubcopilotawareness
+Get-Content VERSION.txt
 Get-ChildItem
 ```
 
-- **A1-1.1.3** **Résultat attendu.** La liste contient preparer.py, controler.py, les fiches Atelier01.md à Atelier06.md et le dossier Projet. Si le dossier githubcopilotawareness existe déjà, ne le clonez pas à nouveau : entrez dedans et lancez `git pull --ff-only`.
+- **A1-1.1.3** **Résultat attendu.** Retrouvez le repère `Awareness-2026.12.16`, preparer.py, controler.py, les six fiches et le dossier Projet. En cas de différence, reprenez l’archive fournie pour la session.
 
 ### 1.2. Créer le dossier A01 et contrôler le dépôt de départ
 
-- **A1-1.2.1** Dans le dossier githubcopilotawareness, créez votre copie. Le script crée un dépôt Git local avec une révision de référence. Si A01 existe déjà, conservez-le, utilisez `python preparer.py 1 --nom essai2` puis ouvrez Travaux/essai2.
+- **A1-1.2.1** Dans le dossier de preparer.py, créez votre copie. Le script crée un dépôt Git local avec une révision de référence. Si A01 existe déjà, conservez-le, utilisez `python preparer.py 1 --nom essai2` puis ouvrez Travaux/essai2.
 
 ```powershell
 python preparer.py 1
@@ -98,7 +97,7 @@ git grep -n NotImplementedError -- '*.py'
 
 ### 2.3. Joindre le contrat et la sélection au chat
 
-- **A1-2.3.1** Démarrez une conversation neuve avec `/clear`. Sélectionnez la fonction valide dans l’éditeur, puis saisissez `#selection` dans le chat. Ajoutez le fichier REGLES.md en saisissant `#REGLES.md` ou avec le bouton d’ajout de contexte.
+- **A1-2.3.1** Démarrez une conversation neuve avec le bouton prévu ou utilisez `/clear` si disponible. Sélectionnez la fonction valide dans l’éditeur, puis saisissez `#selection` dans le chat. Ajoutez le fichier REGLES.md en saisissant `#REGLES.md` ou avec le bouton d’ajout de contexte.
 
 **Prompt à copier**
 
@@ -107,7 +106,7 @@ Explique ce que la sélection fait pour True. Distingue ce que REGLES.md dit exp
 ```
 
 - **A1-2.3.2** Vérifiez dans la liste des références de la réponse que les deux éléments joints ont été utilisés.
-- **A1-2.3.3** **Résultat attendu.** La règle écrit des priorités numériques de 1 à 3 incluses et un classement à développer. Elle ne dit rien des booléens, des flottants ni des textes : toute affirmation à leur sujet est une hypothèse.
+- **A1-2.3.3** **Résultat attendu.** La règle mentionne des priorités numériques de 1 à 3 incluses et un classement à développer. Elle ne dit rien des booléens, des flottants ni des textes : toute affirmation à leur sujet est une hypothèse.
 
 ## 3. Manipuler la complétion et le chat en ligne
 
@@ -127,7 +126,7 @@ python taches.py
 
 *Distinguez le texte saisi de la proposition grisée. [Capture Microsoft](https://github.com/microsoft/vscode-docs/blob/ffc214f3407c04725ce6d51239a2ea49f925dc3e/docs/agents/images/prompt-engineering-guide/copilot-suggestion-console-log.png). Les libellés peuvent varier.*
 
-### 3.2. Guider une fonction d’essai par un commentaire
+### 3.2. Guider une fonction d’essai par un commentaire (facultatif)
 
 - **A1-3.2.1** Créez le fichier essai.py, saisissez le commentaire ci-dessous, passez à la ligne et laissez Copilot proposer la fonction. Lisez-la entièrement avant de l’accepter.
 
@@ -167,7 +166,7 @@ Remove-Item essai.py
 git status --short
 ```
 
-### 3.3. Demander une documentation par le chat en ligne puis la refuser
+### 3.3. Demander une documentation par le chat en ligne puis la refuser (facultatif)
 
 - **A1-3.3.1** Dans taches.py, sélectionnez la fonction valide et ouvrez le chat en ligne avec Ctrl+I.
 
@@ -188,7 +187,7 @@ git diff -- taches.py
 
 ### 4.1. Prédire puis exécuter valide sur sept valeurs
 
-- **A1-4.1.1** Sélectionnez la fonction valide, ouvrez une conversation neuve et demandez une prédiction avant toute exécution.
+- **A1-4.1.1** Sélectionnez la fonction valide, ouvrez une conversation neuve, joignez la sélection et demandez une prédiction avant toute exécution.
 
 **Prompt à copier**
 
@@ -228,7 +227,7 @@ Explique cette erreur à partir de la fonction valide. Propose une entrée diff�
 
 - **A1-4.2.3** Vérifiez l’entrée proposée dans le terminal, par la même commande. **Résultat attendu.** TypeError vient de la comparaison entre un nombre et un texte. None provoque aussi une TypeError.
 
-### 4.3. Mesurer ce que le test initial couvre réellement
+### 4.3. Mesurer ce que le test initial couvre réellement (facultatif)
 
 - **A1-4.3.1** Joignez test_taches.py et taches.py au chat.
 
@@ -240,106 +239,40 @@ Liste les valeurs réellement testées, puis trois cas absents qui révéleraien
 
 - **A1-4.3.2** Ouvrez test_taches.py et vérifiez la liste. **Résultat attendu.** Seuls les entiers 1, 2, 3, 0 et 4 sont testés. La suite réussit alors que True et 2.0 sont acceptés : un test vert ne prouve que les cas qu’il exécute.
 
-## 5. Préparer, déléguer et relire une tâche avec Copilot
+## 5. Vérifier les essais et décider
 
-### 5.1. Demander un plan de test sans le faire exécuter
+### 5.1. Examiner les fichiers et choisir de garder les essais
 
-- **A1-5.1.1** Ouvrez une conversation neuve et envoyez la demande suivante. Sans la commande `/plan`, choisissez le mode Plan s’il est proposé.
-
-**Prompt à copier**
-
-```text
-/plan Pour cet exercice, le contrat est que seuls les objets de type int exact compris entre 1 et 3 sont valides ; bool est refusé. Propose une démarche limitée à taches.py et test_taches.py, avec les cas de test et la commande de vérification. Ne modifie aucun fichier.
-```
-
-- **A1-5.1.2** Lisez le plan : fichiers visés, ordre des étapes, décision sur les booléens et commande de vérification. Contrôlez que cette hypothèse pédagogique est distincte du texte actuel de REGLES.md.
-- **A1-5.1.3** Vérifiez que le plan n’a modifié aucun fichier. Seul taches.py peut encore apparaître, à cause de votre essai de l’action 3.1.
-
-```powershell
-git status --short
-```
-
-### 5.2. Confier une correction bornée à l’Agent et exécuter les tests
-
-- **A1-5.2.1** Dans une nouvelle conversation, sélectionnez le mode Agent et envoyez la tâche ci-dessous. Le mode Agent peut lire le projet, modifier plusieurs fichiers et utiliser des outils selon les permissions accordées.
-
-**Prompt à copier**
-
-```text
-Dans cette copie isolée, applique le plan validé. Pour l'exercice, seuls les objets de type int exact de 1 à 3 sont valides ; bool est refusé. Modifie uniquement taches.py et test_taches.py, ajoute des tests ciblés, puis demande mon approbation avant d'exécuter python -m unittest -v. N'installe rien, n'accède pas au réseau et ne crée aucun autre fichier. Arrête-toi si une décision non couverte est nécessaire.
-```
-
-- **A1-5.2.2** Examinez chaque fichier proposé et chaque demande d’autorisation. N’approuvez que les modifications des deux fichiers indiqués et la commande de tests prévue ; refusez toute installation, accès réseau ou autre commande.
-- **A1-5.2.3** **Résultat attendu.** La fonction rejette True et False, accepte 1, 2 et 3, et refuse 0 et 4. La suite passe. Vérifiez le code, les tests et la liste des fichiers modifiés : le compte rendu de l’Agent ne remplace pas ces contrôles.
-
-### 5.3. Demander une revue des changements et vérifier les observations
-
-- **A1-5.3.1** Copiez les différences des deux fichiers depuis le contrôle de code source ou cette commande, puis collez-les dans Copilot Chat avec la demande ci-dessous.
-
-```powershell
-git --no-pager diff -- taches.py test_taches.py
-```
-
-**Prompt à copier**
-
-```text
-Analyse uniquement le diff que je viens de fournir. Recherche les erreurs, les risques et les améliorations possibles. Cite le fichier et la ligne pour chaque remarque. Ne modifie aucun fichier et n'exécute aucune commande.
-```
-
-- **A1-5.3.2** Vérifiez chaque remarque dans le diff et dans les tests. Écartez une observation qui ne s’appuie pas sur les changements ou qui contredit le résultat vérifié.
-- **A1-5.3.3** **Résultat attendu.** Vous savez demander une analyse des changements puis décider vous-même quelles observations sont fondées.
-
-### 5.4. Obtenir une commande de recherche et la relire avant de l’exécuter
-
-- **A1-5.4.1** Cliquez dans le terminal intégré et ouvrez le chat du terminal avec Ctrl+I. Si cette fonction est absente, utilisez le chat.
-
-**Prompt à copier**
-
-```text
-Donne une commande PowerShell en lecture seule qui affiche, avec leur numéro, les lignes des fichiers Python de ce dossier contenant le mot valide.
-```
-
-- **A1-5.4.2** Lisez la commande avant de l’exécuter. Refusez-la si elle écrit, supprime, installe ou accède au réseau.
-- **A1-5.4.3** Comparez son résultat à la recherche de référence, qui trouve la définition dans taches.py ainsi que l’import et les appels dans test_taches.py. Votre assertion de l’action 3.1 apparaît aussi.
-
-```powershell
-git grep -n valide -- '*.py'
-```
-
-## 6. Retirer les essais, vérifier et décider
-
-### 6.1. Restaurer la copie de départ
-
-- **A1-6.1.1** Dans le contrôle de code source, relisez les différences de taches.py et test_taches.py et vérifiez qu’elles correspondent aux essais des actions 3.1 et 5.2.
-- **A1-6.1.2** **Nettoyage optionnel, recommandé pour retrouver la copie initiale.** Après avoir vérifié ces différences, restaurez uniquement les deux fichiers suivis ; cette commande supprime les essais qui y ont été faits.
-
-```powershell
-git restore -- taches.py test_taches.py
-```
-
-- **A1-6.1.3** Vérifiez l’état de la copie.
+- **A1-5.1.1** Examinez les différences et la liste complète des fichiers. Seuls le commentaire et l’assertion de 3.1 doivent figurer dans taches.py. Si vous avez fait l’exercice 3.2, le statut peut aussi afficher `?? essai.py`. test_taches.py doit rester inchangé.
 
 ```powershell
 git diff -- taches.py test_taches.py
 git status --short -uall
 ```
 
-- **A1-6.1.4** Après le nettoyage, les deux commandes ne doivent afficher aucune ligne. Si vous conservez les essais, le statut doit montrer uniquement les fichiers modifiés dans les actions 3.1 et 5.2.
+- **A1-5.1.2** **Nettoyage facultatif.** Si les deux lignes de 3.1 sont vos seules modifications dans taches.py et que vous souhaitez les retirer, restaurez ce fichier seul. Garder essai.py ou le retirer comme en 3.2 est une décision indépendante.
 
-### 6.2. Rejouer le contrôle indépendant
+```powershell
+git restore -- taches.py
+git status --short -uall
+```
 
-- **A1-6.2.1** Depuis la racine de A01, lancez le vérificateur fourni. Il charge vos fichiers et compare les résultats à des exemples indépendants.
+- **A1-5.1.3** Le statut est vide si vous avez retiré les deux essais. Vous pouvez les conserver dans A01 sans conséquence pour A02.
+
+### 5.2. Rejouer le contrôle indépendant
+
+- **A1-5.2.1** Depuis A01, vérifiez le comportement initial de valide, même si vous avez conservé l’assertion ou essai.py. La correction de valide se fera uniquement dans A03 avec le contrôle `validation`. Le vérificateur compare les résultats à des exemples indépendants.
 
 ```powershell
 python ../../controler.py initial
 $LASTEXITCODE
 ```
 
-- **A1-6.2.2** Le code attendu est 0. En cas d’écart, reprenez la première entrée en défaut. Ce script ne mesure ni les décisions de Copilot ni l’état des services distants.
+- **A1-5.2.2** Le code attendu est 0. En cas d’écart, reprenez la première entrée en défaut. Ce script ne mesure ni les décisions de Copilot ni l’état des services distants.
 
-### 6.3. Comparer vos décisions au corrigé
+### 5.3. Comparer vos décisions au corrigé
 
-- **A1-6.3.1** Répondez pour vous-même aux trois questions avant de lire le corrigé : une proposition acceptée vaut-elle validation ? Qu’apporte le contexte joint ? Que prouve la suite de tests actuelle ?
+- **A1-5.3.1** Répondez pour vous-même aux trois questions avant de lire le corrigé : une proposition acceptée vaut-elle validation ? Qu’apporte le contexte joint ? Que prouve la suite de tests actuelle ?
 
 **Corrigé raisonné.**
 
@@ -347,10 +280,10 @@ $LASTEXITCODE
 - Le contexte joint permet de relier la réponse à la règle et au code. Il ne transforme pas une hypothèse en règle écrite et ne remplace pas l’exécution.
 - La suite actuelle prouve le comportement pour les entiers 0 à 4, pas pour les autres types.
 
-### 6.4. Approfondir le cas de référence (facultatif)
+### 5.4. Approfondir le cas de référence (facultatif)
 
-- **A1-6.4.1** Posez la question de l’action 4.1 à un autre modèle, si le sélecteur en propose un, et comparez les deux réponses au tableau exécuté.
-- **A1-6.4.2** Comparez 0, 3 et 4 en une seule commande. La suite attendue est False, True, False.
+- **A1-5.4.1** Posez la question de l’action 4.1 à un autre modèle, si le sélecteur en propose un, et comparez les deux réponses au tableau exécuté.
+- **A1-5.4.2** Comparez 0, 3 et 4 en une seule commande. La suite attendue est False, True, False.
 
 ```powershell
 python -c "from taches import valide; print(valide(0), valide(3), valide(4))"

@@ -4,26 +4,29 @@ Ce dépôt contient les consignes, le projet de départ, les corrigés et les sc
 
 ## Récupérer les ateliers
 
-Dans PowerShell, placez-vous dans un dossier personnel inscriptible, au chemin court et situé hors d’un autre dépôt Git, puis clonez le dépôt.
+Utilisez l’archive **Ateliers** remise pour la session. Extrayez-la dans un dossier personnel vide, au chemin court, hors de tout dépôt Git. Ouvrez PowerShell dans le dossier contenant preparer.py. Vérifiez la version avant de commencer.
+
+```powershell
+Get-Content VERSION.txt
+```
+
+Le repère attendu est `Awareness-2026.12.16`. Si le formateur a confirmé la même version sur GitHub, vous pouvez aussi cloner le dépôt dans un nouveau dossier.
 
 ```powershell
 git clone https://github.com/lthobois/githubcopilotawareness.git
 Set-Location githubcopilotawareness
+Get-Content VERSION.txt
 ```
 
-Si le dépôt est déjà présent, ouvrez PowerShell dans son dossier et récupérez la dernière version :
-
-```powershell
-git pull --ff-only
-```
+Si le repère manque ou diffère, utilisez l’archive de la session dans un dossier distinct. Conservez la même version pour les six ateliers.
 
 ## Travailler dans une copie
 
-Le terminal de départ est celui du dossier githubcopilotawareness, qui contient preparer.py. Chaque fiche crée une copie indépendante dans Travaux, avec son propre dépôt Git local sans dépôt distant. Le dossier Travaux est ignoré par le dépôt cloné : vos essais ne sont ni suivis ni publiés, et git pull les conserve.
+Lancez preparer.py depuis la racine des ateliers. Chaque copie dans Travaux possède son propre dépôt Git local, sans dépôt distant. Ouvrez uniquement la copie indiquée dans Visual Studio Code pour garder les corrigés hors du contexte de l’agent.
 
-Ouvrez uniquement la copie indiquée dans Visual Studio Code, et non le dépôt cloné entier : les corrigés restent ainsi en dehors du contexte de l’agent.
+Le seul transfert entre deux ateliers est le plan de validation. Enregistrez-le dans Travaux/plan.txt avant de préparer A03. Si ce fichier est absent ou vide, le préparateur fournit un plan de référence. Pour recommencer, choisissez un nom de dossier inédit avec `--nom` et ouvrez ce nouveau dossier à la place du dossier par défaut.
 
-Les captures proviennent de Microsoft. Les libellés de l’interface peuvent différer selon la version. Une fois le dépôt cloné, les commandes et les données de référence permettent de travailler sans autre accès au dépôt distant. Une simulation ne valide pas les accès à un service distant.
+Les captures proviennent de Microsoft. Les libellés de l’interface peuvent différer selon la version. Une fois les fichiers récupérés, les commandes et les données de référence permettent de travailler sans autre accès au dépôt distant. Une simulation ne valide pas les accès à un service distant.
 
 ## Ateliers
 

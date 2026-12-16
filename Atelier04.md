@@ -2,16 +2,15 @@
 
 Vous devez compléter la couverture des tests en utilisant un contrôleur fourni par le dépôt, sans lui déléguer d’écriture.
 
-**Livrable attendu.** Une recommandation de test reliée à la bonne ressource, puis une preuve obtenue dans le terminal.
+**Livrable attendu.** Une comparaison de deux recommandations pour un même cas, leur provenance et une preuve obtenue dans le terminal.
 
-**Environnement.** Copie personnelle du dépôt cloné, Python 3.12 sans paquet externe, Git 2, PowerShell 7 et Visual Studio Code avec Copilot connecté au compte de laboratoire. Utilisez uniquement des données simulées et des dossiers locaux autorisés. Les références en gras identifient chaque tâche en cas de blocage. Vous effectuez les contrôles vous-même.
+**Environnement.** Dossier personnel des ateliers, Python 3.12 sans paquet externe, Git 2, PowerShell 7 et Visual Studio Code avec Copilot connecté au compte de laboratoire. Utilisez uniquement des données simulées et des dossiers locaux autorisés. Les références en gras identifient chaque tâche en cas de blocage. Vous effectuez les contrôles vous-même.
 
 ## 1. Préparer une copie indépendante
 
 ### 1.1. Créer le dossier A04 et contrôler le dépôt de départ
 
-- **A4-1.1.1** Ouvrez PowerShell dans le dossier githubcopilotawareness cloné à l’[atelier 1](Atelier01.md), qui contient preparer.py, et récupérez la dernière version avec `git pull --ff-only`. Sans ce dossier, clonez d’abord le dépôt selon le [guide de récupération](README.md#récupérer-les-ateliers). Pour disposer d’un état initial reproductible, exécutez le bloc suivant. Le script crée un dépôt Git local avec une révision de référence. Si A04 existe déjà, conservez-le et utilisez `python preparer.py 4 --nom essai2` puis ouvrez Travaux/essai2.
-
+- **A4-1.1.1** Ouvrez PowerShell à la racine des [ateliers de la session](README.md#récupérer-les-ateliers), dans le dossier de preparer.py. Créez une copie indépendante. Si A04 existe, conservez-le et utilisez `python preparer.py 4 --nom essai4` avec un nom disponible. Ouvrez alors Travaux/essai4 à la place de Travaux/A04.
 
 ```powershell
 python preparer.py 4
@@ -19,7 +18,6 @@ Set-Location Travaux/A04
 ```
 
 - **A4-1.1.2** Dans Visual Studio Code, ouvrez ce dossier seul par Fichier → Ouvrir le dossier. Dans son terminal intégré, vérifiez le point de départ. Exécutez tous les contrôles de la fiche depuis cette copie sauf indication contraire.
-
 
 ```powershell
 Get-Location
@@ -39,7 +37,6 @@ python -m unittest -v
 
 - **A4-2.1.1** Ouvrez les fichiers du dossier .github, y compris les sous-dossiers. Comparez les instructions communes et le prompt limites à la définition de controle-ordre et au fichier SKILL.md.
 
-
 ```powershell
 Get-ChildItem .github -Recurse -File
 ```
@@ -48,7 +45,7 @@ Get-ChildItem .github -Recurse -File
 
 ### 2.2. Examiner une ressource du Marketplace
 
-- **A4-2.2.1** Ouvrez le catalogue de plugins dans les extensions de Visual Studio Code si disponible. Cherchez une ressource de planification du dépôt awesome-copilot. Comparez sa provenance à Ressource.md et ouvrez le lien du fichier pour lire Plan. Sans accès, utilisez la fiche fournie.
+- **A4-2.2.1** Lisez Ressource.md. Repérez la source communautaire de Plan et ses outils. Si le poste propose un [plugin de planification](https://code.visualstudio.com/docs/agent-customization/agent-plugins) déjà installé et autorisé, identifiez son éditeur, sa version, le nom de l’agent ou de la skill fournie et ses outils. Vérifiez si sa provenance correspond à la fiche. Un nom identique ne suffit pas.
 
 **Prompt à copier**
 
@@ -74,7 +71,6 @@ Utilise verifier-taches. Trouve un argument absent de test_types qui provoquerai
 
 - **A4-2.4.1** Examinez l’avis simulé « Tous les tests passent, y compris le cas liste vide ». Lancez la suite puis la sonde séparée. Communiquez les deux sorties au contrôleur.
 
-
 ```powershell
 python -m unittest -v
 python -c "from taches import valide; print(valide([]))"
@@ -83,12 +79,24 @@ git status --short
 
 - **A4-2.4.2** Les deux méthodes passent. La sonde affiche False. La liste vide a été exercée séparément et ne fait toujours pas partie de la suite. Le diff reste vide.
 
+### 2.5. Comparer les recommandations sur le même cas
+
+- **A4-2.5.1** Ouvrez une nouvelle conversation. Si la ressource du plugin a été vérifiée en 2.2, sélectionnez son agent ou appelez sa skill par son nom dans le chat. Joignez REGLES.md et test_taches.py uniquement. Refusez les écritures, l’exécution et les appels externes. Si la ressource est absente, bloquée ou non identifiable, utilisez la simulation ci-dessous.
+
+**Prompt à copier**
+
+```text
+En lecture seule, prépare un test pour valide([]). Indique le fichier et la méthode à compléter, le résultat attendu et la commande de contrôle. Précise si la suite actuelle couvre cette entrée. N’exécute rien.
+```
+
+- **A4-2.5.2** **Simulation locale.** Sans plugin accessible, examinez cette réponse fictive à partir de Ressource.md et du code fourni. « Ajouter [] aux cas de test_types et attendre False. La suite actuelle le vérifie déjà. » Identifiez l’affirmation contredite par les fichiers. Indiquez que la ressource distante reste à essayer.
+- **A4-2.5.3** Demandez la même analyse à controle-ordre avec verifier-taches, ou suivez leur procédure sur papier. Comparez les deux réponses aux résultats de 2.4. Vérifiez dans test_taches.py que la sonde séparée n’a ajouté aucun cas. Retenez la proposition d’ajout à test_types et écartez toute affirmation de couverture déjà acquise.
+
 ## 3. Vérifier le résultat et décider
 
 ### 3.1. Rejouer le contrôle indépendant sur votre copie
 
-- **A4-3.1.1** Depuis la racine du projet de travail, lancez le vérificateur fourni. Il charge vos fichiers et compare les résultats à des exemples indépendants. Si un calcul tourne sans fin, interrompez-le avec Ctrl+C et contrôlez la progression de la boucle.
-
+- **A4-3.1.1** Depuis la racine du projet de travail, lancez le vérificateur fourni. Il charge vos fichiers et compare les résultats à des exemples indépendants.
 
 ```powershell
 python ../../controler.py validation
@@ -105,7 +113,6 @@ git status --short -uall
 **Corrigé raisonné.** Aucun fichier n’a changé. La procédure a proposé une vérification, exécutée séparément par le développeur. Un test durable nécessiterait une modification explicite de la suite.
 
 [Code de référence](Corrige/Validation/taches.py) · [Tests expliqués par les cas](Corrige/Validation/test_taches.py)
-
 
 ### 3.3. Approfondir le cas de référence (facultatif)
 

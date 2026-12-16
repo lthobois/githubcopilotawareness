@@ -4,14 +4,13 @@ Une revue suggère deux modifications contradictoires. Vous devez reproduire le 
 
 **Livrable attendu.** Une correction locale prouvée et une décision d’intégration justifiée par la révision testée.
 
-**Environnement.** Copie personnelle du dépôt cloné, Python 3.12 sans paquet externe, Git 2, PowerShell 7 et Visual Studio Code avec Copilot connecté au compte de laboratoire. Utilisez uniquement des données simulées et des dossiers locaux autorisés. Les références en gras identifient chaque tâche en cas de blocage. Vous effectuez les contrôles vous-même.
+**Environnement.** Dossier personnel des ateliers, Python 3.12 sans paquet externe, Git 2, PowerShell 7 et Visual Studio Code avec Copilot connecté au compte de laboratoire. Utilisez uniquement des données simulées et des dossiers locaux autorisés. Les références en gras identifient chaque tâche en cas de blocage. Vous effectuez les contrôles vous-même.
 
 ## 1. Préparer une copie indépendante
 
 ### 1.1. Créer le dossier A05 et contrôler le dépôt de départ
 
-- **A5-1.1.1** Ouvrez PowerShell dans le dossier githubcopilotawareness cloné à l’[atelier 1](Atelier01.md), qui contient preparer.py, et récupérez la dernière version avec `git pull --ff-only`. Sans ce dossier, clonez d’abord le dépôt selon le [guide de récupération](README.md#récupérer-les-ateliers). Pour disposer d’un état initial reproductible, exécutez le bloc suivant. Le script crée un dépôt Git local avec une révision de référence. Si A05 existe déjà, conservez-le et utilisez `python preparer.py 5 --nom essai2` puis ouvrez Travaux/essai2.
-
+- **A5-1.1.1** Ouvrez PowerShell à la racine des [ateliers de la session](README.md#récupérer-les-ateliers), dans le dossier de preparer.py. Créez une copie indépendante. Si A05 existe, conservez-le et utilisez `python preparer.py 5 --nom essai5` avec un nom disponible. Ouvrez alors Travaux/essai5 à la place de Travaux/A05.
 
 ```powershell
 python preparer.py 5
@@ -19,7 +18,6 @@ Set-Location Travaux/A05
 ```
 
 - **A5-1.1.2** Dans Visual Studio Code, ouvrez ce dossier seul par Fichier → Ouvrir le dossier. Dans son terminal intégré, vérifiez le point de départ. Exécutez tous les contrôles de la fiche depuis cette copie sauf indication contraire.
-
 
 ```powershell
 Get-Location
@@ -39,7 +37,6 @@ python -m unittest -v
 
 - **A5-2.1.1** Dans valide, remplacez uniquement <= 3 par < 3. Enregistrez et inspectez le diff avant de lancer le test des bornes.
 
-
 ```powershell
 git diff -- taches.py
 python -m unittest -v test_taches.Tests.test_bornes
@@ -49,20 +46,31 @@ python -m unittest -v test_taches.Tests.test_bornes
 
 ### 2.2. Obtenir une revue et trier deux avis
 
-- **A5-2.2.1** Dans le contrôle de code source, lancez la revue Copilot des modifications si elle est disponible. Comparez son avis aux deux remarques simulées « rétablir la borne inclusive » et « simplifier le contrôle avec isinstance ».
+- **A5-2.2.1** Dans le contrôle de code source, lancez la revue Copilot des modifications si elle est disponible. Pour la revue dans le chat, copiez le diff ci-dessous avant de corriger la borne, puis ajoutez la demande suivante. Si la revue intégrée est absente, utilisez directement cette méthode.
+
+```powershell
+git --no-pager diff -- taches.py test_taches.py
+```
 
 **Prompt à copier**
 
 ```text
-Examine uniquement le diff. Associe chaque remarque à une entrée et au résultat attendu par REGLES.md. Ne modifie rien.
+Analyse uniquement le diff fourni. Pour chaque anomalie, cite le fichier, la ligne modifiée et une entrée qui reproduit le défaut. Ne modifie rien et n’exécute aucune commande.
 ```
 
-- **A5-2.2.2** La première remarque dispose d’un cas reproductible. Évaluez la seconde séparément. Ne remplacez pas automatiquement le code par la suggestion.
+- **A5-2.2.2** Comparez les avis obtenus aux deux remarques simulées « rétablir la borne inclusive » et « simplifier le contrôle avec isinstance ». Joignez REGLES.md à la conversation, puis envoyez cette relance.
+
+**Prompt à copier**
+
+```text
+Deux avis sont proposés : « rétablir la borne inclusive » et « simplifier le contrôle avec isinstance ». Pour chaque avis, donne une entrée et le résultat attendu par REGLES.md. Distingue la correction du défaut observé et la suggestion qui change le comportement pour True. Ne modifie rien.
+```
+
+- **A5-2.2.3** La première remarque dispose d’un cas reproductible. Évaluez la seconde séparément. Ne remplacez pas automatiquement le code par la suggestion.
 
 ### 2.3. Écarter le conseil qui réintroduit True
 
 - **A5-2.3.1** Comparez les deux expressions de type dans le terminal. Rétablissez <= 3 sans changer le reste puis relancez la suite.
-
 
 ```powershell
 python -c "print(isinstance(True,int), type(True) is int)"
@@ -76,7 +84,6 @@ git status --short
 
 - **A5-2.4.1** Si le dépôt pédagogique distant est autorisé, ouvrez la session préparée dans Visual Studio Code. Retrouvez le dépôt, la branche, la proposition de fusion et la dernière révision contrôlée. Vérifiez droits, réseau, environnement et budget avant toute délégation. Dans tous les cas, comparez la trace locale.
 
-
 ```powershell
 Get-Content revue.md
 ```
@@ -87,8 +94,7 @@ Get-Content revue.md
 
 ### 3.1. Rejouer le contrôle indépendant sur votre copie
 
-- **A5-3.1.1** Depuis la racine du projet de travail, lancez le vérificateur fourni. Il charge vos fichiers et compare les résultats à des exemples indépendants. Si un calcul tourne sans fin, interrompez-le avec Ctrl+C et contrôlez la progression de la boucle.
-
+- **A5-3.1.1** Depuis la racine du projet de travail, lancez le vérificateur fourni. Il charge vos fichiers et compare les résultats à des exemples indépendants.
 
 ```powershell
 python ../../controler.py validation
@@ -105,7 +111,6 @@ git status --short -uall
 **Corrigé raisonné.** Rien tant que l’identité des versions n’est pas établie. La correction locale est vérifiée. Il reste à obtenir les contrôles de la révision 13 avant intégration.
 
 [Code de référence](Corrige/Validation/taches.py) · [Tests expliqués par les cas](Corrige/Validation/test_taches.py)
-
 
 ### 3.3. Approfondir le cas de référence (facultatif)
 

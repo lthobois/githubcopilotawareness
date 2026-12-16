@@ -1,5 +1,6 @@
 """Comparer le projet courant aux exemples de référence sans modifier les tests."""
 import argparse
+from copy import deepcopy
 import importlib.util
 import json
 from pathlib import Path
@@ -46,15 +47,23 @@ for valeur in [0, 1, 2, 3, 4, True, 2.0, False, "2", None, []]:
     verifier(f"valide({valeur!r})", m.valide(valeur), attendu)
 if mode in ("initial", "validation"):
     raise SystemExit(0)
+def ordonner(lot):
+    avant = deepcopy(lot)
+    try:
+        return m.ordre(lot)
+    finally:
+        exiger(lot == avant, f"Entrée modifiée par ordre pour {avant!r}")
+
+
 cas = [("A",1,[]), ("B",3,["A"]), ("C",2,[])]
-verifier("priorité", m.ordre(cas), ["C","A","B"])
-verifier("vide", m.ordre([]), [])
-verifier("égalité", m.ordre([("C",2,[]),("A",2,[])]), ["C","A"] if mode=="stable" else ["A","C"])
-verifier("recalcul", m.ordre([("C",1,[]),("B",3,["A"]),("A",2,[])]), ["A","B","C"])
-verifier("deux prérequis", m.ordre([("B",3,["A","C"]),("A",2,[]),("C",1,[])]), ["A","C","B"])
+verifier("priorité", ordonner(cas), ["C","A","B"])
+verifier("vide", ordonner([]), [])
+verifier("égalité", ordonner([("C",2,[]),("A",2,[])]), ["C","A"] if mode=="stable" else ["A","C"])
+verifier("recalcul", ordonner([("C",1,[]),("B",3,["A"]),("A",2,[])]), ["A","B","C"])
+verifier("deux prérequis", ordonner([("B",3,["A","C"]),("A",2,[]),("C",1,[])]), ["A","C","B"])
 for nom, lot in [("cycle",[("A",1,["B"]),("B",2,["A"])]),("Z",[("A",1,["Z"])]),("Y",[("A",1,["Y"])])]:
     try:
-        m.ordre(lot)
+        ordonner(lot)
     except ValueError as erreur:
         if mode == "ticket" and nom != "cycle":
             exiger(nom in str(erreur), f"Le message doit citer {nom}")

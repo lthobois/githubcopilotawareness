@@ -1,0 +1,7 @@
+Règle retenue : type int exact entre 1 et 3 inclus. Sinon renvoyer False sans conversion ni exception.
+Périmètre : test_taches.py puis uniquement valide dans taches.py. Préserver ordre et les signatures.
+Premier changement : ajouter Tests.test_types avec True, False, 2.0, '2' et None. Attendre False dans chaque cas.
+Avant correction : python -m unittest -v test_taches.Tests.test_types
+Constat attendu : True et 2.0 acceptés à tort, deux exceptions pour '2' et None. False est déjà rejeté.
+Après correction : python -m unittest -v puis python ../../controler.py validation
+Arrêt : deux tests réussis, contrôle indépendant réussi, différences limitées aux deux fichiers prévus.

@@ -47,8 +47,14 @@ if avance and n == 6:
 if avance and n == 7:
     for nom_fichier in ("app.py", "lot.json", "cycle.json", "absent.json"):
         shutil.copyfile(racine / "Exemples" / nom_fichier, cible / nom_fichier)
-if n == 2:
+if n == 2 or (not avance and n == 3):
     shutil.copyfile(racine / ("Ressource.md" if avance else "Exemples/demande.md"), cible / "demande.md")
+if not avance and n == 3:
+    plan = racine / "Travaux/plan.txt"
+    if not plan.is_file() or not plan.read_text(encoding="utf-8-sig").strip():
+        plan = racine / "Exemples/plan-reference.txt"
+    shutil.copyfile(plan, cible / "plan.txt")
+    print("Plan repris depuis", plan)
 if not avance and n == 4:
     shutil.copyfile(racine / "Ressource.md", cible / "Ressource.md")
 if not avance and n == 6:

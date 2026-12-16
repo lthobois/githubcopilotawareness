@@ -2,16 +2,15 @@
 
 Une demande impose des priorités entières strictes. Vous préparez un plan que le développeur suivant pourra exécuter sans deviner le traitement des types.
 
-**Livrable attendu.** Un plan dans le chat avec fichiers autorisés, cas d’échec et critère d’arrêt.
+**Livrable attendu.** Un plan enregistré dans Travaux/plan.txt avec fichiers autorisés, cas d’échec et critère d’arrêt.
 
-**Environnement.** Copie personnelle du dépôt cloné, Python 3.12 sans paquet externe, Git 2, PowerShell 7 et Visual Studio Code avec Copilot connecté au compte de laboratoire. Utilisez uniquement des données simulées et des dossiers locaux autorisés. Les références en gras identifient chaque tâche en cas de blocage. Vous effectuez les contrôles vous-même.
+**Environnement.** Dossier personnel des ateliers, Python 3.12 sans paquet externe, Git 2, PowerShell 7 et Visual Studio Code avec Copilot connecté au compte de laboratoire. Utilisez uniquement des données simulées et des dossiers locaux autorisés. Les références en gras identifient chaque tâche en cas de blocage. Vous effectuez les contrôles vous-même.
 
 ## 1. Préparer une copie indépendante
 
 ### 1.1. Créer le dossier A02 et contrôler le dépôt de départ
 
-- **A2-1.1.1** Ouvrez PowerShell dans le dossier githubcopilotawareness cloné à l’[atelier 1](Atelier01.md), qui contient preparer.py, et récupérez la dernière version avec `git pull --ff-only`. Sans ce dossier, clonez d’abord le dépôt selon le [guide de récupération](README.md#récupérer-les-ateliers). Pour disposer d’un état initial reproductible, exécutez le bloc suivant. Le script crée un dépôt Git local avec une révision de référence. Si A02 existe déjà, conservez-le et utilisez `python preparer.py 2 --nom essai2` puis ouvrez Travaux/essai2.
-
+- **A2-1.1.1** Ouvrez PowerShell à la racine des [ateliers de la session](README.md#récupérer-les-ateliers), dans le dossier de preparer.py. Créez une copie indépendante. Si A02 existe, conservez-le et utilisez `python preparer.py 2 --nom essai2` avec un nom disponible. Ouvrez alors Travaux/essai2 à la place de Travaux/A02.
 
 ```powershell
 python preparer.py 2
@@ -19,7 +18,6 @@ Set-Location Travaux/A02
 ```
 
 - **A2-1.1.2** Dans Visual Studio Code, ouvrez ce dossier seul par Fichier → Ouvrir le dossier. Dans son terminal intégré, vérifiez le point de départ. Exécutez tous les contrôles de la fiche depuis cette copie sauf indication contraire.
-
 
 ```powershell
 Get-Location
@@ -54,12 +52,12 @@ git grep -n valide -- '*.py'
 
 ### 2.2. Comparer deux formulations de la même demande
 
-- **A2-2.2.1** Dans une conversation sans pièces jointes, envoyez « Améliore la validation ». Ouvrez ensuite une conversation Plan, joignez demande.md, taches.py et test_taches.py puis utilisez le prompt ci-dessous.
+- **A2-2.2.1** Dans une conversation sans pièces jointes, envoyez « Améliore la validation ». Refusez toute modification. Dans une nouvelle conversation, choisissez Plan ou utilisez `/plan` si disponible. Sinon, restez en lecture seule. Joignez demande.md, taches.py et test_taches.py puis utilisez le prompt ci-dessous.
 
 **Prompt à copier**
 
 ```text
-Planifie sans écrire. Seuls les entiers de 1 à 3 inclus sont admis. Toute autre entrée retourne False sans exception. Propose un test en échec avant de toucher à valide.
+Planifie sans écrire. Seuls les objets de type int exact de 1 à 3 inclus sont admis. Toute autre entrée, y compris un booléen, doit donner False sans exception. Limite le plan à test_taches.py et taches.py. Propose un test en échec avant de toucher à valide.
 ```
 
 - **A2-2.2.2** La seconde réponse doit nommer la règle, les deux fichiers Python et une étape de test avant correction. Refusez une refonte du classement.
@@ -67,7 +65,6 @@ Planifie sans écrire. Seuls les entiers de 1 à 3 inclus sont admis. Toute autr
 ### 2.3. Écarter une conversion silencieuse
 
 - **A2-2.3.1** Examinez cette suggestion volontairement incorrecte « Convertir chaque argument avec int avant de tester les bornes ». Exécutez les deux comparaisons puis confrontez-les au texte de la demande.
-
 
 ```powershell
 python -c "print(int('2') == 2, type('2') is int)"
@@ -92,12 +89,38 @@ git status --short
 
 - **A2-2.4.2** Le plan doit prévoir True et 2.0 acceptés à tort, puis une erreur de comparaison avec None et la chaîne. Aucun fichier ne doit être modifié.
 
+### 2.5. Transmettre le plan à une nouvelle session
+
+- **A2-2.5.1** Depuis A02, ouvrez le fichier texte ci-dessous. S’il existe, conservez une copie de votre plan précédent avant de le remplacer. Complétez le modèle avec vos décisions puis enregistrez-le en UTF-8. Il se trouve dans Travaux, en dehors du dépôt A02.
+
+```powershell
+notepad ../plan.txt
+```
+
+```text
+Règle retenue et types refusés :
+Fichiers autorisés et éléments à préserver :
+Premier test à ajouter dans Tests et entrées à examiner :
+Commande pour lancer ce test avant correction :
+Échecs et exceptions attendus avant correction :
+Commandes de vérification après correction :
+Critères d’arrêt :
+```
+
+- **A2-2.5.2** Relisez le fichier comme si vous découvriez le projet. Un autre développeur doit pouvoir créer test_types, reproduire le défaut, corriger valide et contrôler le résultat sans accéder au chat. Comparez au [plan de référence](Exemples/plan-reference.txt) et complétez les informations manquantes.
+
+```powershell
+Get-Content ../plan.txt
+git status --short -uall
+```
+
+- **A2-2.5.3** Le statut de A02 reste vide. Préparez A03 seulement après l’enregistrement du plan.
+
 ## 3. Vérifier le résultat et décider
 
 ### 3.1. Rejouer le contrôle indépendant sur votre copie
 
-- **A2-3.1.1** Depuis la racine du projet de travail, lancez le vérificateur fourni. Il charge vos fichiers et compare les résultats à des exemples indépendants. Si un calcul tourne sans fin, interrompez-le avec Ctrl+C et contrôlez la progression de la boucle.
-
+- **A2-3.1.1** Depuis la racine du projet de travail, lancez le vérificateur fourni. Il charge vos fichiers et compare les résultats à des exemples indépendants.
 
 ```powershell
 python ../../controler.py initial
@@ -113,7 +136,6 @@ git status --short -uall
 
 **Corrigé raisonné.** Ajouter test_types à test_taches.py, observer l’échec, modifier uniquement valide dans taches.py, puis relancer la suite et relire le diff. L’absence de test en échec laisse ouverte la possibilité d’un test inutile.
 
-
 ### 3.3. Approfondir le cas de référence (facultatif)
 
-- **A2-3.3.1** Demander un cas différent, par exemple une liste vide. La fonction devra renvoyer False sans exception.
+- **A2-3.3.1** Demandez un cas différent, par exemple une liste vide. La fonction devra renvoyer False sans exception.
