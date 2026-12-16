@@ -1,0 +1,2 @@
+# Fiche française de lecture
+[Agent Plan du dépôt communautaire](https://github.com/github/awesome-copilot/blob/main/agents/plan.agent.md). Le rôle privilégie la clarification et la préparation avant implémentation. Outils déclarés dans la version étudiée : `search/codebase`, `vscode/extensions`, `web/fetch`, `read/problems`, `search/searchResults`, `search/usages`, `vscode/vscodeAPI`. Comparer avec la version courante avant toute reprise. Aucun script à installer pour cet exercice.

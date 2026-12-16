@@ -1,0 +1,1 @@
+La priorité est un entier exact compris entre 1 et 3 inclus. Rejeter les booléens, les flottants, les textes et les valeurs absentes en retournant False. Conserver la signature de valide et la fonction ordre.
